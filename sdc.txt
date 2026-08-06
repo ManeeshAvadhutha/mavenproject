@@ -1,0 +1,151 @@
+1. npm create vite@latest react-hero -- --template react
+2. Eslint
+3. Yes
+4. Enter
+
+
+Exp-1 : .Build a React application to demonstrate JSX and Virtual DOM
+
+App.jsx :
+
+import React, { useState } from "react";
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>JSX and Virtual DOM Demo</h1>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </div>
+  );
+}
+
+export default App;
+
+Exp-2 :  Product Listing Page Using React Components 
+
+Package.jsx :
+
+import React from "react";
+
+function ProductCard({ name, price, category }) {
+  return (
+    <div
+      style={{
+        border: "1px solid black",
+        margin: "10px",
+        padding: "10px",
+      }}
+    >
+      <h3>{name}</h3>
+      <p>Price: {price}</p>
+      <p>Category: {category}</p>
+      <button onClick={() => alert(`${name} Purchased`)}>
+        Buy Now
+      </button>
+    </div>
+  );
+}
+
+export default ProductCard;
+
+
+App.jsx :
+
+import ProductCard from "./ProductCard";
+
+function App() {
+  const products = [
+    { id: 1, name: "Laptop", price: 50000, category: "Electronics" },
+    { id: 2, name: "Mobile", price: 20000, category: "Electronics" },
+    { id: 3, name: "Shoes", price: 1500, category: "Fashion" },
+  ];
+
+  return (
+    <div>
+      <h1>Product Listing</h1>
+
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          name={product.name}
+          price={product.price}
+          category={product.category}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default App;
+
+
+Exp-3 : Inventory Management Application Using React Hooks  
+
+App.jsx :
+
+import React, { useState, useMemo } from "react";
+
+export default function App() {
+  const [products, setProducts] = useState([
+    { name: "Book", qty: 10, price: 20 },
+    { name: "Pen", qty: 5, price: 10 },
+  ]);
+
+  const [search, setSearch] = useState("");
+  const [dark, setDark] = useState(false);
+
+  const totalValue = useMemo(() => {
+    return products.reduce(
+      (sum, item) => sum + item.qty * item.price,
+      0
+    );
+  }, [products]);
+
+  const filtered = products.filter((p) =>
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div
+      style={{
+        backgroundColor: dark ? "#222" : "#fff",
+        color: dark ? "#fff" : "#000",
+        minHeight: "100vh",
+        padding: "20px",
+      }}
+    >
+      <h2>Inventory Management</h2>
+
+      <button onClick={() => setDark(!dark)}>
+        Toggle Theme
+      </button>
+
+      <br />
+      <br />
+
+      <input
+        type="text"
+        placeholder="Search Product"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <ul>
+        {filtered.map((p, index) => (
+          <li key={index}>
+            {p.name} - Qty: {p.qty} - ₹{p.price}
+          </li>
+        ))}
+      </ul>
+
+      <h3>Total Value: ₹{totalValue}</h3>
+    </div>
+  );
+}
+
+use same package.jsx
